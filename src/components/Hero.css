@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&display=swap');
+
+.hero-section {
+  position: relative;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  width: 100vw;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.342), rgba(0, 0, 0, 0.24));
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1.5rem, 6vw, 6rem);
+  box-sizing: border-box;
+}
+
+.hero-content {
+  color: white;
+  max-width: 640px;
+}
+
+.hero-content h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-family: 'Marck Script', cursive;
+  color: #ffd200;
+  letter-spacing: 1px;
+  line-height: 1.15;
+}
+
+.hero-content h1 span {
+  display: inline;
+}
+
+.hero-content h1 .line {
+  display: block;
+  font-size: clamp(1.2rem, 2.2vw, 2.2rem);
+  color: #ffffff;
+}
+
+.hero-content h1 .brand {
+  color: #ffd200;
+  transition: all 0.4s ease;
+  display: inline-block;
+  font-size: clamp(3.2rem, 7vw, 6rem);
+}
+
+.hero-content h1 .brand .highlight {
+  color: #fcd601;
+}
+
+.hero-content h1 .brand:hover {
+  transform: scale(1.03);
+  text-shadow: 0 0 15px #ffd200, 0 0 35px #ffcc00;
+}
+
+.hero-content p {
+  margin: 1.5rem 0;
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.hero-content button {
+  background-color: #c8102e;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.hero-content button:hover {
+  background-color: #ffd200;
+  color: #000;
+}

@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&display=swap');
+
+.choose-section {
+  position: relative;
+  width: 100vw;
+  padding: clamp(2.5rem, 7vw, 5rem) 0;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.choose-section .bg-hanging-bulb,
+.choose-section .bg-decoration {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.12;
+  z-index: 0;
+}
+
+.choose-bulb-1 {
+  width: 120px;
+  height: 120px;
+  top: 12%;
+  left: 12%;
+  background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+}
+
+.choose-bulb-2 {
+  width: 140px;
+  height: 140px;
+  bottom: 18%;
+  right: 10%;
+  background: radial-gradient(circle, #ff4500 0%, transparent 70%);
+}
+
+.choose-bulb-3 {
+  width: 100px;
+  height: 100px;
+  top: 36%;
+  right: 22%;
+  background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+}
+
+.choose-dec-1 {
+  width: 220px;
+  height: 220px;
+  top: -70px;
+  right: -70px;
+  background: radial-gradient(circle, rgba(255, 69, 0, 0.3) 0%, transparent 70%);
+}
+
+.choose-dec-2 {
+  width: 180px;
+  height: 180px;
+  bottom: -60px;
+  left: -40px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, transparent 70%);
+}
+
+.choose-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: clamp(2rem, 6vw, 3.5rem);
+  margin-top: -3rem;
+}
+
+.choose-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1.5rem;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(255, 71, 87, 0), rgba(255, 215, 0, 0.8), rgba(255, 71, 87, 0));
+}
+
+.choose-heading-image {
+  width: min(70vw, 420px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 18px rgba(255, 215, 0, 0.2));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.choose-heading-image:hover {
+  transform: translateY(-6px) scale(1.02) rotate(-1deg);
+  filter: drop-shadow(0 10px 26px rgba(255, 215, 0, 0.35));
+}
+
+.choose-staggered {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  box-sizing: border-box;
+}
+
+.stagger-card {
+  width: min(80%, 720px);
+  min-height: clamp(200px, 32vw, 20px);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.stagger-card.left {
+  align-self: flex-start;
+}
+
+.stagger-card.right {
+  align-self: flex-end;
+}
+
+.stagger-card:hover {
+  transform: scale(1.03) translateY(-5px);
+  box-shadow: 0 15px 30px rgba(255, 215, 0, 0.25);
+}
+
+.choose-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(0, 0, 0, 0.788), rgba(0, 0, 0, 0.514));
+  transition: background 0.4s ease;
+}
+
+.choose-card-content {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.5rem, 4vw, 2.1rem);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 0.75rem;
+}
+
+.choose-card-content h3 {
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  margin: 0;
+  color: #faf9f6;
+  font-family: 'Marck Script', cursive;
+}
+
+.choose-card-content p {
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.stagger-card:hover .choose-card-overlay {
+  background: linear-gradient(120deg, rgba(22, 22, 22, 0.356), rgba(0, 0, 0, 0.3));
+}
+
+@media (max-width: 900px) {
+  .stagger-card {
+    width: 90%;
+    align-self: center;
+  }
+}
+
+@media (max-width: 540px) {
+  .choose-heading-image {
+    width: min(80vw, 320px);
+  }
+
+  .stagger-card {
+    width: 100%;
+    min-height: clamp(180px, 50vw, 240px);
+  }
+
+  .choose-card-content {
+    padding: clamp(1.2rem, 6vw, 1.8rem);
+  }
+}

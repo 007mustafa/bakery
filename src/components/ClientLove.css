@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&display=swap');
+
+.client-love-section {
+  position: relative;
+  width: 100vw;
+  box-sizing: border-box;
+  padding: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 8vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 3.5rem);
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+  overflow: hidden;
+  min-height: 70vh;
+}
+
+/* Background decorative bulbs */
+.client-bulb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.12;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite;
+}
+
+.client-bulb-1 {
+  width: 120px;
+  height: 120px;
+  top: 10%;
+  left: 8%;
+  background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+  animation-delay: 0s;
+}
+
+.client-bulb-2 {
+  width: 140px;
+  height: 140px;
+  bottom: 18%;
+  right: 10%;
+  background: radial-gradient(circle, #ff4500 0%, transparent 70%);
+  animation-delay: 1s;
+}
+
+.client-bulb-3 {
+  width: 100px;
+  height: 100px;
+  top: 35%;
+  right: 20%;
+  background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+  animation-delay: 2s;
+}
+
+.client-bulb-4 {
+  width: 110px;
+  height: 110px;
+  bottom: 35%;
+  left: 15%;
+  background: radial-gradient(circle, #ff4500 0%, transparent 70%);
+  animation-delay: 1.5s;
+}
+
+.client-bulb-5 {
+  width: 90px;
+  height: 90px;
+  top: 60%;
+  left: 5%;
+  background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+  animation-delay: 2.5s;
+}
+
+.client-decoration {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.client-dec-1 {
+  width: 200px;
+  height: 200px;
+  top: -60px;
+  right: -60px;
+  background: radial-gradient(circle, rgba(255, 69, 0, 0.3) 0%, transparent 70%);
+}
+
+.client-dec-2 {
+  width: 180px;
+  height: 180px;
+  bottom: -50px;
+  left: -40px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, transparent 70%);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.client-heading-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease forwards 0.2s;
+}
+
+.client-heading-image {
+  width: min(70vw, 320px);
+  height: auto;
+  filter: drop-shadow(0 6px 18px rgba(255, 215, 0, 0.2));
+  transition: transform 0.35s ease, filter 0.35s ease;
+  margin-top: -30px;
+  margin-bottom: -200px;
+}
+
+.client-heading-image:hover {
+  transform: translateY(-6px) scale(1.02) rotate(-1deg);
+  filter: drop-shadow(0 10px 26px rgba(15, 15, 12, 0.35));
+}
+
+.client-cards-container {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  height: 500px;
+  margin: 0 auto;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease forwards 0.35s;
+  overflow: hidden;
+}
+
+.client-card {
+  position: absolute;
+  width: 100%;
+  max-width: 600px;
+  left: 25%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 20, 20, 0.95);
+  border-radius: 20px;
+  padding: clamp(2rem, 5vw, 3rem);
+  box-shadow: 
+    0 0px 0px rgba(0, 0, 0, 0),
+    0 0 0 0px rgba(255, 217, 0, 0);
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 0px solid rgba(255, 0, 0, 0.315);
+  will-change: transform, opacity;
+}
+
+.client-card.active {
+  cursor: pointer;
+  box-shadow: 
+    0 25px 60px rgba(255, 217, 0, 0),
+    0 0 0 2px rgba(255, 217, 0, 0);
+}
+
+.client-card.active:hover {
+  box-shadow: 
+    0 30px 70px rgba(255, 217, 0, 0),
+    0 0 0 2px rgba(255, 217, 0, 0);
+}
+
+.client-card.animating-popup {
+  transition: all 1.0s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: blur(1px);
+}
+
+.client-card.animating-sink {
+  transition: all 0.4s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  filter: blur(1px);
+}
+
+.client-card.animating-exit {
+  transition: all 0.4s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  filter: blur(2px);
+}
+
+.client-card.waiting {
+  transition: none !important;
+}
+
+.client-card.animating-enter {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: blur(0);
+}
+
+.client-card-content {
+  color: #fff;
+  text-align: center;
+}
+
+.client-stars {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #ffd200;
+  margin-bottom: 1.5rem;
+  letter-spacing: 4px;
+}
+
+.client-review {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.8;
+  color: #e0e0e0;
+  margin: 0 0 2rem 0;
+  font-style: italic;
+}
+
+.client-name {
+  font-family: 'Marck Script', cursive;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  color: #ff5100;
+  margin: 0;
+  font-weight: 400;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .client-cards-container {
+    height: 350px;
+  }
+
+  .client-card {
+    padding: clamp(1.5rem, 6vw, 2.5rem);
+  }
+}
+
